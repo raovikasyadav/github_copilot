@@ -36,7 +36,7 @@ For each rule in the format doc, scan the target file line by line.
 
 | Check Category      | What to Look For |
 |---------------------|------------------|
-| Naming              | Lowercase identifiers; `v_` prefix for variables, `p_` for parameters, `c_` for constants, `pkg_` for packages |
+| Naming              | Lowercase identifiers; `v_` prefix for variables, `p_` for parameters, `c_` for constants, `_pkg` for packages |
 | Header Comment      | Every object must start with a standard header block (author, date, description, change log) |
 | Exception Handling  | Every procedure/function body must have a `WHEN OTHERS` handler that logs and re-raises |
 | PRAGMA              | `PRAGMA EXCEPTION_INIT` must be used for named user-defined exceptions |

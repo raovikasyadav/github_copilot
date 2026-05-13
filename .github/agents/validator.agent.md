@@ -41,4 +41,4 @@ Issues Found:
 Summary: <x> issue(s) found.
 ```
 
-If no issues are found, report `Status: PASS` with a brief confirmation message.
+If no issues are found, report `Status: PASS` with a brief confirmation message else `Status: FAILED`

@@ -15,7 +15,7 @@ Each rule has a unique **Rule ID** used in validation reports.
 | SQL-002 | Local variables must be prefixed with `v_` (e.g. `v_employee_id`) |
 | SQL-003 | Parameters must be prefixed with `p_` (e.g. `p_department_id`) |
 | SQL-004 | Constants must be prefixed with `c_` (e.g. `c_max_retries`) |
-| SQL-005 | Package names must be prefixed with `pkg_` (e.g. `pkg_hr_utils`) |
+| SQL-005 | Package names must be postfixed with `pkg_` (e.g. `usg_eployee_pkg`) |
 | SQL-006 | Cursor names must be prefixed with `cur_` (e.g. `cur_employees`) |
 | SQL-007 | Exception names must be prefixed with `ex_` (e.g. `ex_invalid_input`) |
 
@@ -40,12 +40,11 @@ Each rule has a unique **Rule ID** used in validation reports.
 | Rule ID | Rule |
 |---------|------|
 | SQL-030 | Maximum line length is **120 characters** |
-| SQL-031 | Indentation must use **3 spaces** per level — no tabs |
+| SQL-031 | Indentation must use **1 tab** per level — no spaces |
 | SQL-032 | Each SQL statement must end with `;` |
 | SQL-033 | Each DDL object definition (CREATE OR REPLACE …) must end with `/` on its own line |
 | SQL-034 | `BEGIN`, `END`, `EXCEPTION`, `DECLARE` must each appear on their own line |
 | SQL-035 | No trailing whitespace on any line |
-| SQL-036 | Files must not exceed **300 lines**; split large packages into separate body files |
 
 ### Exception Handling
 
@@ -63,33 +62,28 @@ Each rule has a unique **Rule ID** used in validation reports.
 | SQL-050 | `SELECT *` is forbidden — always specify explicit column lists |
 | SQL-051 | Cursors must use `%ROWTYPE` or a locally declared record type |
 | SQL-052 | Implicit cursors (`SELECT … INTO`) must be wrapped in a `BEGIN … EXCEPTION WHEN NO_DATA_FOUND` block |
-| SQL-053 | Cursor `FOR` loops are preferred over `OPEN / FETCH / CLOSE` patterns for simple iteration |
+| SQL-053 | Cursor `LOOP` loops must have `END` patterns for simple iteration |
+| SQL-054 | Cursor `FOR` loops must have `END` patterns for simple iteration |
+| SQL-055 | `LOOP` or `FOR` loops must have `END` patterns for simple iteration |
 
 ### Transaction Control
 
 | Rule ID | Rule |
 |---------|------|
-| SQL-060 | `COMMIT` is forbidden inside stored procedures and functions — callers control transactions |
-| SQL-061 | `ROLLBACK` is forbidden inside stored procedures and functions |
-| SQL-062 | `SAVEPOINT` may only be used in procedures explicitly documented as autonomous transactions |
-| SQL-063 | Autonomous transaction procedures must be marked with `PRAGMA AUTONOMOUS_TRANSACTION` and documented in the header |
+| SQL-056 | Autonomous transaction procedures must be marked with `PRAGMA AUTONOMOUS_TRANSACTION` and documented in the header |
 
 ### Hard-coding & Portability
 
 | Rule ID | Rule |
 |---------|------|
-| SQL-070 | No hard-coded schema names — use `current_schema` or synonyms |
-| SQL-071 | No hard-coded user IDs, environment names, or connection strings |
-| SQL-072 | No magic numbers — define numeric literals as named constants with `c_` prefix |
-| SQL-073 | Date literals must use `DATE 'YYYY-MM-DD'` or `TO_DATE` with an explicit format mask |
+| SQL-057 | No magic numbers — define numeric literals as named constants with `c_` prefix |
+| SQL-058 | Date literals must use `DATE 'YYYY-MM-DD'` or `TO_DATE` with an explicit format mask |
 
 ### NULL Handling
 
 | Rule ID | Rule |
 |---------|------|
-| SQL-080 | Mandatory parameters must be validated with an explicit `IS NULL` guard at the top of the body |
-| SQL-081 | Use `NVL` or `COALESCE` — do not rely on implicit NULL propagation in comparisons |
-| SQL-082 | Never compare a value to NULL using `=` or `<>`; use `IS NULL` / `IS NOT NULL` |
+| SQL-059 | Never compare a value to NULL using `=` or `<>`; use `IS NULL` / `IS NOT NULL` |
 
 ---
 
@@ -112,12 +106,3 @@ Each rule has a unique **Rule ID** used in validation reports.
 | INFO    | Informational; best-practice suggestion |
 
 All rules above are **ERROR** level unless noted otherwise in a future revision.
-
----
-
-## Adding New Rules
-
-1. Choose the next available Rule ID in the appropriate section.
-2. Add the rule to this table with a clear, one-sentence description.
-3. Add a matching example to `samples/sample.sql` showing compliant code.
-4. Update `instructions/validator-instructions.md` if the check category changes.
